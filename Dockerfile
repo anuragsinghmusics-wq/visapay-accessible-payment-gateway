@@ -25,7 +25,6 @@ ENV NODE_ENV=production
 COPY package*.json ./
 COPY server/package*.json ./server/
 COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/server/node_modules ./server/node_modules
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/packages/shared/package.json ./packages/shared/package.json
 COPY --from=builder /app/server/dist ./server/dist
