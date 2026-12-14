@@ -30,7 +30,7 @@ export const StatsCards: React.FC<StatsCardsProps> = ({
       value: formatCurrency(totalVolume),
       detail: "Settled payment volume",
       icon: DollarSign,
-      color: "text-blue-600 bg-blue-50 border-blue-200",
+      color: "text-premium-accentGold bg-premium-card-soft border-premium-border",
     },
     {
       id: "stat-txns",
@@ -38,7 +38,7 @@ export const StatsCards: React.FC<StatsCardsProps> = ({
       value: totalTransactions.toLocaleString(),
       detail: "All payment attempts",
       icon: CreditCard,
-      color: "text-indigo-600 bg-indigo-50 border-indigo-200",
+      color: "text-premium-info bg-premium-card-soft border-premium-border",
     },
     {
       id: "stat-approval",
@@ -46,7 +46,7 @@ export const StatsCards: React.FC<StatsCardsProps> = ({
       value: `${approvalRate.toFixed(1)}%`,
       detail: "Zero fraud authorization rate",
       icon: CheckCircle2,
-      color: "text-emerald-600 bg-emerald-50 border-emerald-200",
+      color: "text-premium-success bg-premium-card-soft border-premium-border",
     },
     {
       id: "stat-ticket",
@@ -54,7 +54,7 @@ export const StatsCards: React.FC<StatsCardsProps> = ({
       value: formatCurrency(averageTicketSize),
       detail: "Per approved checkout",
       icon: TrendingUp,
-      color: "text-amber-600 bg-amber-50 border-amber-200",
+      color: "text-premium-warning bg-premium-card-soft border-premium-border",
     },
   ];
 
@@ -65,10 +65,10 @@ export const StatsCards: React.FC<StatsCardsProps> = ({
         return (
           <div
             key={card.id}
-            className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3"
+            className="glass-card-interactive rounded-2xl p-5 space-y-3"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
                 {card.label}
               </span>
               <div className={`p-2 rounded-xl border ${card.color}`}>
@@ -77,10 +77,10 @@ export const StatsCards: React.FC<StatsCardsProps> = ({
             </div>
 
             <div>
-              <div className="text-2xl font-extrabold text-slate-900 tracking-tight">
+              <div className="text-2xl font-extrabold text-premium-fg tracking-tight">
                 {card.value}
               </div>
-              <p className="text-xs text-slate-500 mt-1">{card.detail}</p>
+              <p className="text-xs text-premium-muted mt-1">{card.detail}</p>
             </div>
           </div>
         );

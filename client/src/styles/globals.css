@@ -3,10 +3,21 @@
 @tailwind utilities;
 
 @layer base {
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
   /* High contrast mode styling - WCAG 1.4.3 */
   .high-contrast {
     background-color: #000000 !important;
     color: #ffffff !important;
+  }
+
+  .high-contrast .glass-panel,
+  .high-contrast .glass-card-interactive {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    border-color: #facc15 !important;
   }
 
   .high-contrast input,
@@ -18,7 +29,7 @@
 
   /* Universal accessible focus outline - WCAG 2.4.7 */
   *:focus-visible {
-    outline: 3px solid #2563eb;
+    outline: 3px solid #1d4ed8;
     outline-offset: 2px;
   }
 
@@ -32,6 +43,44 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border-width: 0;
+  }
+}
+
+@layer components {
+  /* Figma Frosted Glass Light Panel */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    box-shadow: 0 12px 32px rgba(11, 17, 32, 0.06);
+  }
+
+  /* Interactive Tactile Glass Card */
+  .glass-card-interactive {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    box-shadow: 0 10px 28px rgba(11, 17, 32, 0.05);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.2s ease;
+  }
+
+  .glass-card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(29, 78, 216, 0.09);
+    border-color: rgba(29, 78, 216, 0.25);
+  }
+
+  /* Figma Frosted Glass Dark Panel */
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
   }
 }
 

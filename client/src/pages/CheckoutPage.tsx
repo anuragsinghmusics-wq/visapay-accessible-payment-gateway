@@ -137,14 +137,14 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onBackToLanding }) =
           </Link>
         )}
 
-        <div className="flex items-center space-x-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
+        <div className="flex items-center space-x-2 text-xs font-semibold text-premium-accentGold bg-premium-card-soft px-3 py-1.5 rounded-full border border-premium-border">
           <ShieldCheck className="w-4 h-4" aria-hidden="true" />
           <span>256-Bit TLS • WCAG 2.0 AA Verified</span>
         </div>
       </div>
 
       {/* Live 4-Step Journey Progress Bar */}
-      <nav aria-label="Checkout progress" className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+      <nav aria-label="Checkout progress" className="glass-panel rounded-2xl p-4">
         <ol className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {STEPS.map((step) => {
             const done = activeStep > step.id;
@@ -180,7 +180,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onBackToLanding }) =
 
       {/* Interactive Ticket Size Presets (Hidden for locked Payment Links) */}
       {!intentId && (
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-xs">
+        <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-3.5">
           <span className="text-xs font-bold text-slate-700">Select Product Tier to Checkout:</span>
           <div className="flex flex-wrap gap-2">
             {PLAN_PRESETS.map((p, idx) => {

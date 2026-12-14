@@ -78,7 +78,7 @@ export const LoginPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm space-y-5">
+      <div className="glass-panel rounded-2xl p-7 sm:p-8 space-y-5">
         {error && (
           <div
             role="alert"

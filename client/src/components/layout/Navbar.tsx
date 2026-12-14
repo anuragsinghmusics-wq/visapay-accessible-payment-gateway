@@ -30,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({ highContrast, onToggleHighContra
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-slate-900/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo */}
@@ -38,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({ highContrast, onToggleHighContra
             to="/"
             className="flex items-center space-x-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 p-1 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-slate-900 group-hover:bg-blue-700 transition-colors flex items-center justify-center text-white shadow-sm">
+            <div className="w-9 h-9 rounded-xl bg-premium-darkNavy group-hover:bg-premium-accentGold-dark transition-colors flex items-center justify-center text-premium-fg shadow-sm">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d="M4 7L10.5 18L17 7"
@@ -78,9 +78,9 @@ export const Navbar: React.FC<NavbarProps> = ({ highContrast, onToggleHighContra
                   aria-current={isActive ? "page" : undefined}
                   className={`inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 ${
                     isActive
-                      ? "bg-slate-900 text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
-                  } focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600`}
+                      ? "bg-premium-darkNavy text-premium-fg shadow-sm"
+                      : "text-premium-steel hover:text-premium-fg hover:bg-premium-card-soft/80"
+                  } focus-visible:outline focus-visible:outline-2 focus-visible:outline-premium`}
                 >
                   <Icon className="w-4 h-4" aria-hidden="true" />
                   <span>{link.label}</span>
@@ -97,10 +97,10 @@ export const Navbar: React.FC<NavbarProps> = ({ highContrast, onToggleHighContra
               aria-pressed={highContrast}
               aria-label="Toggle High Contrast Accessibility Mode"
               title="Toggle High Contrast (WCAG 1.4.3)"
-              className={`inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold rounded-lg border transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${
+              className={`inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold rounded-lg border transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-premium ${
                 highContrast
-                  ? "bg-amber-400 text-black border-amber-500"
-                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                  ? "bg-premium-warning bg-opacity-80 text-premium-darkNavy border-premium-error"
+                  : "bg-premium-card text-premium-fg border-premium-border hover:bg-premium-card-soft"
               }`}
             >
               <Contrast className="w-3.5 h-3.5" aria-hidden="true" />

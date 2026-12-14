@@ -13,10 +13,10 @@ export interface SettlementBreakdownProps {
 }
 
 const NETWORK_COLORS: Record<string, string> = {
-  VISA: "#1434cb",
-  MASTERCARD: "#ea580c",
-  AMEX: "#0284c7",
-  DISCOVER: "#d97706",
+  VISA: "#F5D76B",
+  MASTERCARD: "#A855F7",
+  AMEX: "#0FBDBA",
+  DISCOVER: "#F97316",
 };
 
 export const SettlementBreakdown: React.FC<SettlementBreakdownProps> = ({ data }) => {
@@ -27,7 +27,7 @@ export const SettlementBreakdown: React.FC<SettlementBreakdownProps> = ({ data }
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+    <div className="glass-panel rounded-2xl p-6 space-y-4">
       <div className="space-y-0.5">
         <div className="flex items-center space-x-2">
           <PieIcon className="w-5 h-5 text-blue-600" aria-hidden="true" />

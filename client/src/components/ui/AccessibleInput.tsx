@@ -82,8 +82,8 @@ export const AccessibleInput = forwardRef<HTMLInputElement, AccessibleInputProps
               leftIcon ? "pl-11" : "pl-3.5"
             } ${rightIcon || error ? "pr-11" : "pr-3.5"} ${
               error
-                ? "border-rose-500 focus-visible:outline-rose-600 focus-visible:outline-3"
-                : "border-slate-300 focus-visible:outline-blue-600 focus-visible:outline-3"
+                ? "border-premium-error focus-visible:outline-premium-error focus-visible:outline-3"
+                : "border-premium-border focus-visible:outline-premium focus-visible:outline-3"
             } focus-visible:outline-offset-2 disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed ${className}`}
             {...props}
           />

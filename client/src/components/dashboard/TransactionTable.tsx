@@ -108,35 +108,35 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
     switch (status.toUpperCase()) {
       case "APPROVED":
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-premium-card-soft text-premium-success border border-premium-border">
             <CheckCircle2 className="w-3 h-3 mr-1" aria-hidden="true" />
             Approved
           </span>
         );
       case "DECLINED":
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-premium-card-soft text-premium-error border border-premium-border">
             <XCircle className="w-3 h-3 mr-1" aria-hidden="true" />
             Declined
           </span>
         );
       case "PARTIALLY_REFUNDED":
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-premium-card-soft text-premium-warning border border-premium-border">
             <RefreshCw className="w-3 h-3 mr-1" aria-hidden="true" />
             Partial Refund
           </span>
         );
       case "REFUNDED":
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-premium-card-soft text-premium-warning border border-premium-border">
             <RefreshCw className="w-3 h-3 mr-1" aria-hidden="true" />
             Refunded
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-premium-card-soft text-premium-muted border border-premium-border">
             {status}
           </span>
         );
@@ -144,7 +144,7 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-4">
+    <div className="glass-panel rounded-2xl p-6 space-y-4">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-2">
         <div>
           <h2 className="text-base font-bold text-slate-900">Transaction Ledger</h2>

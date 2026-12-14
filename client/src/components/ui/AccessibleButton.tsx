@@ -2,7 +2,7 @@ import React, { ButtonHTMLAttributes, forwardRef } from "react";
 import { Loader2 } from "lucide-react";
 
 export interface AccessibleButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "danger" | "ghost";
+  variant?: "primary" | "secondary" | "outline" | "danger" | "ghost" | "gold" | "teal";
   size?: "sm" | "md" | "lg";
   isLoading?: boolean;
   loadingText?: string;
@@ -14,6 +14,7 @@ export interface AccessibleButtonProps extends ButtonHTMLAttributes<HTMLButtonEl
  * AccessibleButton
  * Enforces WCAG 2.1.1 (Keyboard Navigation), WCAG 2.4.7 (Focus Visible),
  * and WCAG 2.5.5 (48x48px Touch Target Size).
+ * Uses premium payment gateway color palette for distinctive UI.
  */
 export const AccessibleButton = forwardRef<HTMLButtonElement, AccessibleButtonProps>(
   (
@@ -34,15 +35,17 @@ export const AccessibleButton = forwardRef<HTMLButtonElement, AccessibleButtonPr
   ) => {
     const baseStyles =
       "relative inline-flex items-center justify-center font-medium rounded-lg transition-colors duration-150 select-none " +
-      "focus-visible:outline focus-visible:outline-3 focus-visible:outline-blue-600 focus-visible:outline-offset-2 " +
+      "focus-visible:outline focus-visible:outline-2 focus-visible:outline-premium focus-visible:outline-offset-2 " +
       "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none";
 
     const variantStyles = {
-      primary: "bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm",
-      secondary: "bg-slate-800 text-white hover:bg-slate-900 active:bg-black shadow-sm",
-      outline: "border border-slate-300 text-slate-800 bg-white hover:bg-slate-50 active:bg-slate-100",
-      danger: "bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 shadow-sm",
-      ghost: "text-slate-700 hover:bg-slate-100 active:bg-slate-200",
+      primary: "bg-premium-darkNavy text-premium-fg hover:bg-premium-accentGold active:bg-premium-accentGold-dark focus-visible:outline-premium",
+      secondary: "bg-premium-steel text-premium-fg hover:bg-premium-mist active:bg-premium-subtle focus-visible:outline-premium",
+      outline: "border border-premium-border bg-white hover:bg-premium-card-soft active:bg-premium-card focus-visible:outline-premium",
+      danger: "bg-premium-error text-white hover:bg-premium-error-light active:bg-premium-error-dark focus-visible:outline-premium",
+      ghost: "text-premium-muted hover:bg-premium-card-soft active:bg-premium-subtle focus-visible:outline-premium",
+      gold: "bg-premium-accentGold text-premium-darkNavy hover:bg-premium-accentGold-dark active:bg-premium-accentGold focus-visible:outline-premium",
+      teal: "bg-premium-accentTeal text-premium-darkNavy hover:bg-premium-accentTeal-dark active:bg-premium-accentTeal focus-visible:outline-premium",
     };
 
     // WCAG 2.5.5 touch target sizes: minimum 48px height on md/lg

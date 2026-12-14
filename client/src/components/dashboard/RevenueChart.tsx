@@ -40,7 +40,7 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ data, currency = "US
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+    <div className="glass-panel rounded-2xl p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2">
         <div className="space-y-0.5">
           <div className="flex items-center space-x-2">

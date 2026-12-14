@@ -6,6 +6,16 @@ import { FocusTrap } from "../ui/FocusTrap";
 import { AccessibleButton } from "../ui/AccessibleButton";
 import { PaymentReceiptData } from "../../services/paymentApi";
 
+// Reward configuration - configurable per merchant
+const REWARD_CONFIG = {
+  enabled: true,
+  // Reward: 2% cashback on approved transactions over $50
+  minimumAmount: 50.0,
+  cashbackPct: 2.0,
+  rewardLabel: "2% Cashback",
+  rewardIcon: "Gift",
+};
+
 export interface PaymentConfirmationProps {
   receipt: PaymentReceiptData;
   isOpen: boolean;
@@ -38,6 +48,13 @@ export const PaymentConfirmation: React.FC<PaymentConfirmationProps> = ({
   if (!isOpen) return null;
 
   const isApproved = receipt.status === "APPROVED";
+
+  // Calculate cashback reward if enabled and eligible
+  const cashbackReward = REWARD_CONFIG.enabled &&
+    isApproved &&
+    receipt.amount >= REWARD_CONFIG.minimumAmount
+    ? (receipt.amount * REWARD_CONFIG.cashbackPct / 100).toFixed(2)
+    : null;
 
   const handleCopyTxnId = () => {
     navigator.clipboard.writeText(receipt.transactionId);
@@ -140,6 +157,16 @@ export const PaymentConfirmation: React.FC<PaymentConfirmationProps> = ({
                   {new Date(receipt.timestamp).toLocaleString()}
                 </span>
               </div>
+
+              {cashbackReward !== null && (
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 rounded-full bg-premium-accentGold" aria-hidden="true" />
+                  <span className="text-sm font-medium text-premium-accentGold">
+                    {REWARD_CONFIG.rewardLabel} ${cashbackReward}
+                  </span>
+                </div>
+              )}
+
               {receiptQr && (
                 <img
                   src={receiptQr}

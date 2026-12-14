@@ -132,7 +132,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
   return (
     <section
       aria-labelledby="order-summary-heading"
-      className="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm space-y-6"
+      className="glass-panel rounded-3xl p-6 space-y-6"
     >
       {/* Merchant Brand Header */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100">

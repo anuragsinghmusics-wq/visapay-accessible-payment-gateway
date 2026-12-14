@@ -86,8 +86,8 @@ export const PaymentLinksTab: React.FC = () => {
       {/* Create Form */}
       <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-4">
         <div className="flex items-center space-x-2">
-          <Link2 className="w-5 h-5 text-blue-600" aria-hidden="true" />
-          <h2 className="text-base font-bold text-slate-900">Create Hosted Payment Link</h2>
+          <Link2 className="w-5 h-5 text-premium-accentGold" aria-hidden="true" />
+          <h2 className="text-base font-bold text-premium-fg">Create Hosted Payment Link</h2>
         </div>
         <p className="text-xs text-slate-500">
           Generate shareable invoice URLs accepting all 5 VisaPay payment rails.

@@ -8,11 +8,15 @@ const config: Config = {
   darkMode: "class",
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       colors: {
         visa: {
-          blue: "#1434CB",
+          blue: "#1D4ED8",
           gold: "#F7B600",
-          dark: "#0F257D",
+          dark: "#0B1120",
         },
       },
       minHeight: {
@@ -27,4 +31,3 @@ const config: Config = {
 };
 
 export default config;
-

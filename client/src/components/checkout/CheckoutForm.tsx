@@ -39,12 +39,12 @@ type PaymentRailTab = "CARD" | "UPI" | "NETBANKING" | "WALLET" | "EMI";
 const SAVED_CARD_TOKEN = "tok_visa_4242_vaulted_demo";
 
 const BANK_COLORS: Record<string, string> = {
-  HDFC: "bg-blue-900 text-white",
-  ICICI: "bg-orange-600 text-white",
-  SBI: "bg-sky-600 text-white",
-  AXIS: "bg-rose-800 text-white",
-  CHASE: "bg-blue-700 text-white",
-  CITI: "bg-indigo-700 text-white",
+  HDFC: "bg-premium-darkNavy text-premium-fg",
+  ICICI: "bg-premium-steel text-premium-fg",
+  SBI: "bg-premium-card-soft text-premium-fg",
+  AXIS: "bg-premium-card-soft text-premium-fg",
+  CHASE: "bg-premium-border text-premium-fg",
+  CITI: "bg-premium-border text-premium-fg",
 };
 
 export const CheckoutForm: React.FC<CheckoutFormProps> = ({
@@ -345,7 +345,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 text-slate-900"
+        className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6 text-slate-900"
         aria-label="Accessible Payment Checkout Form"
       >
         {generalError && (

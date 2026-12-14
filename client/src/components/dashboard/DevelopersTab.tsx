@@ -78,8 +78,8 @@ export const DevelopersTab: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
-            <Key className="w-5 h-5 text-blue-600" aria-hidden="true" />
-            <h2 className="text-base font-bold text-slate-900">Production API Credentials</h2>
+            <Key className="w-5 h-5 text-premium-accentGold" aria-hidden="true" />
+            <h2 className="text-base font-bold text-premium-fg">Production API Credentials</h2>
           </div>
           <p className="text-xs text-slate-500">
             Secret key used to sign checkout intents and authenticate server-side requests.
