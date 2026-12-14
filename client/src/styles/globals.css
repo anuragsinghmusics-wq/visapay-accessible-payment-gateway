@@ -115,10 +115,62 @@
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
   header,
   footer,
   aside,
-  button {
+  button,
+  .print-hidden {
     display: none !important;
+  }
+
+  /* Hide the underlying checkout/dashboard page so only the receipt prints cleanly on 1 page */
+  body.has-receipt-modal > *:not(.print-receipt-root) {
+    display: none !important;
+  }
+
+  body.has-receipt-modal .print-receipt-root {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body.has-receipt-modal .print-receipt-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 16px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: visible !important;
+    animation: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body.has-receipt-modal .print-receipt-dialog {
+    padding: 20px !important;
   }
 }

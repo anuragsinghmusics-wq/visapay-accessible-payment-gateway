@@ -730,12 +730,12 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
         <div className="space-y-4 pt-2">
           <AccessibleButton
             type="submit"
-            variant="primary"
+            variant="pay"
             size="lg"
             isLoading={isSubmitting}
             loadingText="Authorizing Transaction..."
             leftIcon={<Lock className="w-4 h-4" />}
-            className="w-full text-base font-bold shadow-md hover:shadow-lg transition-all"
+            className="w-full text-base font-bold"
           >
             Pay {amount.toFixed(2)} {currency}
           </AccessibleButton>

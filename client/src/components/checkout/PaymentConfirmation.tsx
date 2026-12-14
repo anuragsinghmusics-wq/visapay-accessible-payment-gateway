@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import QRCode from "qrcode";
 import { Link } from "react-router-dom";
 import { CheckCircle2, XCircle, Printer, ArrowLeft, ShieldCheck, Copy, Check, LayoutDashboard } from "lucide-react";
@@ -45,6 +46,14 @@ export const PaymentConfirmation: React.FC<PaymentConfirmationProps> = ({
       .catch(() => {});
   }, [isOpen, receipt]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.classList.add("has-receipt-modal");
+    return () => {
+      document.body.classList.remove("has-receipt-modal");
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const isApproved = receipt.status === "APPROVED";
@@ -62,22 +71,22 @@ export const PaymentConfirmation: React.FC<PaymentConfirmationProps> = ({
     setTimeout(() => setCopiedId(false), 1800);
   };
 
-  return (
+  return createPortal(
     <div
       role="presentation"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in"
+      className="print-receipt-root fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in"
     >
       <FocusTrap
         isActive={isOpen}
         onEscape={onClose}
-        className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-scale-in"
+        className="print-receipt-card w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-scale-in"
       >
         <div
           role="alertdialog"
           aria-modal="true"
           aria-labelledby="dialog-title"
           aria-describedby="dialog-description"
-          className="p-7 sm:p-8 space-y-6"
+          className="print-receipt-dialog p-7 sm:p-8 space-y-6"
         >
           {/* Status Header */}
           <div className="text-center space-y-2.5">
@@ -160,8 +169,8 @@ export const PaymentConfirmation: React.FC<PaymentConfirmationProps> = ({
 
               {cashbackReward !== null && (
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-premium-accentGold" aria-hidden="true" />
-                  <span className="text-sm font-medium text-premium-accentGold">
+                  <div className="w-2.5 h-2.5 rounded-full bg-amber-500" aria-hidden="true" />
+                  <span className="text-sm font-medium text-amber-700">
                     {REWARD_CONFIG.rewardLabel} ${cashbackReward}
                   </span>
                 </div>
@@ -177,7 +186,7 @@ export const PaymentConfirmation: React.FC<PaymentConfirmationProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="print-hidden flex flex-col sm:flex-row gap-3">
             <AccessibleButton
               variant="outline"
               onClick={() => window.print()}
@@ -200,7 +209,7 @@ export const PaymentConfirmation: React.FC<PaymentConfirmationProps> = ({
             </AccessibleButton>
           </div>
 
-          <div className="text-center pt-1">
+          <div className="print-hidden text-center pt-1">
             <Link
               to="/dashboard"
               onClick={onClose}
@@ -212,6 +221,7 @@ export const PaymentConfirmation: React.FC<PaymentConfirmationProps> = ({
           </div>
         </div>
       </FocusTrap>
-    </div>
+    </div>,
+    document.body
   );
 };
