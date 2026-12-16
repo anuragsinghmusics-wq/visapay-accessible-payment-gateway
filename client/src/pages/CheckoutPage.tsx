@@ -137,8 +137,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onBackToLanding }) =
           </Link>
         )}
 
-        <div className="flex items-center space-x-2 text-xs font-semibold text-premium-accentGold bg-premium-card-soft px-3 py-1.5 rounded-full border border-premium-border">
-          <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+        <div className="flex items-center space-x-2 text-xs font-semibold text-emerald-800 bg-emerald-50/90 px-3 py-1.5 rounded-full border border-emerald-200">
+          <ShieldCheck className="w-4 h-4 text-emerald-600" aria-hidden="true" />
           <span>256-Bit TLS • WCAG 2.0 AA Verified</span>
         </div>
       </div>

@@ -82,10 +82,10 @@ export const DashboardPage: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-3">
-              <h1 className="text-2xl font-extrabold tracking-tight text-premium-fg">
+              <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
                 {merchant?.name || "Acme Cloud Commerce"} Console
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-premium-card-soft text-premium-accentGold border border-premium-border">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                 Live Settlement
               </span>
             </div>

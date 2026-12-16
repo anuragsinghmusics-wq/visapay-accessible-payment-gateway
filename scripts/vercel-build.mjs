@@ -31,6 +31,7 @@ try {
   run("npx prisma generate --schema=server/prisma/schema.prisma");
   if (process.env.DATABASE_URL?.startsWith("postgres")) {
     run("npx prisma db push --schema=server/prisma/schema.prisma --skip-generate");
+    run("npx tsx server/src/prisma/seed.ts --if-empty");
   }
   run("npm run build:server");
 } finally {

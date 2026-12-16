@@ -5,6 +5,14 @@ import { createHmac } from "crypto";
 const prisma = new PrismaClient();
 
 async function main() {
+  if (process.argv.includes("--if-empty")) {
+    const existingMerchants = await prisma.merchant.count();
+    if (existingMerchants > 0) {
+      console.log("[Seed] Database already contains merchant data; skipping seed.");
+      return;
+    }
+  }
+
   console.log("[Seed] Starting VisaPay v2 database seed...");
 
   await prisma.webhookEvent.deleteMany();
